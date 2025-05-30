@@ -1,0 +1,21 @@
+<h1>Suas Cápsulas do Tempo</h1>
+
+<% if @capsules.empty? %>
+  <p>Você ainda não recebeu nenhuma cápsula.</p>
+<% else %>
+  <ul>
+    <% @capsules.each do |capsule| %>
+      <li>
+        <strong>Enviada por:</strong> <%= capsule.sender.email %><br>
+        <strong>Data para abrir:</strong> <%= capsule.open_at.strftime("%d/%m/%Y") %><br>
+
+        <% if capsule.open_at <= Date.today %>
+          <p><strong>Mensagem:</strong> <%= capsule.content %></p>
+        <% else %>
+          <p>🔒 Essa cápsula ainda não pode ser aberta. Disponível em <%= capsule.open_at.strftime("%d/%m/%Y") %>.</p>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<%= link_to "Voltar", root_path %>
+<% end %>

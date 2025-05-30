@@ -1,0 +1,15 @@
+
+<div class="container mt-5"><h1>Bem vindo à sua Cápsula do Tempo</h1>
+
+<% if user_signed_in? %>
+  <p>Olá, <%= current_user.email %>!</p>
+  <%= button_to "Sair", destroy_user_session_path, method: :delete %>
+
+  <%= link_to "📨 Ver minhas cápsulas", capsules_path %><br>
+  <%= link_to "➕ Criar nova cápsula", new_capsule_path %>
+  
+    <% else %>
+  <%= link_to "Login", new_user_session_path %> |
+  <%= link_to "Cadastre-se", new_user_registration_path %>
+  <% end %>
+</div>

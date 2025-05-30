@@ -1,0 +1,23 @@
+<h2>Nova Cápsula do Tempo</h2>
+
+<%= form_with model: @capsule, url: capsules_path do |f| %>
+  <div>
+    <%= f.label :recipient_id, "Destinatário" %><br>
+    <%= f.collection_select :recipient_id, User.where.not(id: current_user.id), :id, :email %>
+  </div>
+
+  <div>
+    <%= f.label :content, "Mensagem" %><br>
+    <%= f.text_area :content %>
+  </div>
+
+  <div>
+    <%= f.label :open_at, "Data de abertura da cápsula" %><br>
+    <%= f.datetime_select :open_at %>
+  </div>
+
+  <div>
+    <%= f.submit "Enviar Cápsula" %>
+  </div>
+  <%= link_to 'Voltar', root_path %>
+<% end %>

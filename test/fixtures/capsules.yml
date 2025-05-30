@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sender: one
+  recipient: one
+  content: MyText
+  open_at: 2025-05-27 00:34:20
+
+two:
+  sender: two
+  recipient: two
+  content: MyText
+  open_at: 2025-05-27 00:34:20
